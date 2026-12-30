@@ -74,7 +74,7 @@ import java.util.regex.Pattern;
 public class StsQueryHandler {
 
     private static final Logger LOG = Logger.getLogger(StsQueryHandler.class);
-    private static final String CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    static final String CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
     /** Where the five task policies the guide names for a privileged session live. */
     private static final String ROOT_TASK_POLICY_PATH = "/root-task/";
     /** "the maximum session duration of 900 seconds (15 minutes)", which is also the default here. */
@@ -82,7 +82,7 @@ public class StsQueryHandler {
     /** "If not specified, the default duration is 300 seconds (5 minutes)." */
     private static final int DEFAULT_TOKEN_SECONDS = 300;
     /** The session token this emulator has always minted, and the floor a request cannot go under. */
-    private static final int SESSION_TOKEN_LENGTH = 200;
+    static final int SESSION_TOKEN_LENGTH = 200;
     private static final String STS_AUDIENCE = "sts.amazonaws.com"; // partition-literal: web-identity audience; no source outside the commercial partition (P9)
 
     private final IamService iamService;
@@ -332,7 +332,7 @@ public class StsQueryHandler {
      * The AssumeRole request member and response member botocore gives a session's source identity, "the source
      * identity specified by the principal that is calling the AssumeRole operation".
      */
-    private static final String SOURCE_IDENTITY = "SourceIdentity";
+    static final String SOURCE_IDENTITY = "SourceIdentity";
 
     /**
      * What the generated {@code iam-authorized-actions.json} gives an AssumeRole setting a source identity: the action
@@ -340,7 +340,7 @@ public class StsQueryHandler {
      * value as, {@code aws:SourceIdentity}. Empty were the file to give none, which leaves the value echoed and
      * carried by no key.
      */
-    private static Optional<IamAuthorizedActions.Companion> sourceIdentityCompanion() {
+    static Optional<IamAuthorizedActions.Companion> sourceIdentityCompanion() {
         return IamAuthorizedActions.companions("sts:AssumeRole").stream()
                 .filter(companion -> SOURCE_IDENTITY.equals(companion.member()))
                 .findFirst();
@@ -444,7 +444,7 @@ public class StsQueryHandler {
      * and "the separate packed policy limit, which made failures hard to predict, has been
      * removed".
      */
-    private static final int SESSION_TOKEN_LIMIT = 4096;
+    static final int SESSION_TOKEN_LIMIT = 4096;
 
     /**
      * The operations that carry state into the token they mint and model the refusal for it, which
@@ -1466,7 +1466,7 @@ public class StsQueryHandler {
         return keys == null ? Map.of() : keys;
     }
 
-    private static String assumedRoleId(IamRole role, String sessionName) {
+    static String assumedRoleId(IamRole role, String sessionName) {
         String roleId = (role != null && role.getRoleId() != null) ? role.getRoleId() : ("AROA" + randomId(16));
         return roleId + ":" + sessionName;
     }
@@ -2285,7 +2285,7 @@ public class StsQueryHandler {
         return DateTimeFormatter.ISO_INSTANT.format(instant.truncatedTo(ChronoUnit.MILLIS));
     }
 
-    private static String randomId(int length) {
+    static String randomId(int length) {
         StringBuilder sb = new StringBuilder(length);
         String upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
         for (int i = 0; i < length; i++) {
